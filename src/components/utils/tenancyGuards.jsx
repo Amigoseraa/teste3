@@ -4,6 +4,7 @@
  */
 
 import { base44 } from "@/api/base44Client";
+import { trackError } from "./observability";
 
 export const getTenantContext = async (user) => {
   if (!user) {
@@ -139,7 +140,7 @@ export const auditLog = async (user, action, targetEntity, targetId, metadata = 
       }
     });
   } catch (error) {
-    console.error('Erro ao criar log de auditoria:', error);
+    trackError(error, { scope: 'auditLog', action, target_entity: targetEntity, target_id: targetId });
   }
 };
 

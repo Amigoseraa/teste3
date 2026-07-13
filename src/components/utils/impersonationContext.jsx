@@ -1,6 +1,8 @@
 /**
  * Helper para obter o contexto correto (impersonado ou real)
  */
+import { trackError } from "./observability";
+
 export function getEffectiveContext(user) {
   if (!user) return null;
 
@@ -27,7 +29,7 @@ export function getEffectiveContext(user) {
   try {
     impersonation = JSON.parse(impersonationData);
   } catch (e) {
-    console.error('Error parsing impersonation:', e);
+    trackError(e, { scope: 'getEffectiveContext.parseImpersonation' });
     return null;
   }
 

@@ -3,6 +3,8 @@
  * Define permissões por papel: ADMIN, CONSULTORIA, EMPRESA, COLAB
  */
 
+import { trackError } from "../utils/observability";
+
 export const ROLES = {
   ADMIN: 'admin',
   CONSULTORIA: 'consultoria',
@@ -101,7 +103,7 @@ export function getUserContext(user) {
     try {
       impersonation = JSON.parse(impersonationData);
     } catch (e) {
-      console.error('Error parsing impersonation data:', e);
+      trackError(e, { scope: 'getUserContext.parseImpersonation' });
       localStorage.removeItem('admin_impersonation');
     }
   }
