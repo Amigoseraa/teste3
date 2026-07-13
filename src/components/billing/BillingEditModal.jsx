@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { formatCurrency } from "@/lib/formatters";
 import {
   Dialog,
   DialogContent,
@@ -133,10 +134,7 @@ export default function BillingEditModal({ open, onClose, fatura, onSave, onReca
                         />
                       </td>
                       <td className="p-2 text-right font-semibold">
-                        {(item.quantidade * item.valor_unitario).toLocaleString('pt-BR', { 
-                          style: 'currency', 
-                          currency: 'BRL' 
-                        })}
+                        {formatCurrency(item.quantidade * item.valor_unitario)}
                       </td>
                       <td className="p-2">
                         {formData.itens.length > 1 && (
@@ -196,21 +194,21 @@ export default function BillingEditModal({ open, onClose, fatura, onSave, onReca
             <div className="flex justify-between">
               <span className="text-gray-600">Valor Bruto:</span>
               <span className="font-semibold">
-                {valor_bruto.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
+                {formatCurrency(valor_bruto)}
               </span>
             </div>
             {desconto_valor > 0 && (
               <div className="flex justify-between text-red-600">
                 <span>Desconto ({formData.desconto_percent}%):</span>
                 <span className="font-semibold">
-                  - {desconto_valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
+                  - {formatCurrency(desconto_valor)}
                 </span>
               </div>
             )}
             <div className="flex justify-between pt-2 border-t text-lg">
               <span className="font-bold">Valor Líquido:</span>
               <span className="font-bold" style={{ color: '#38A169' }}>
-                {valor_liquido.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
+                {formatCurrency(valor_liquido)}
               </span>
             </div>
           </div>

@@ -1,4 +1,5 @@
 import React from "react";
+import { formatCurrencyCompact as formatCurrency } from "@/lib/formatters";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts";
 import { format } from "date-fns";
@@ -40,14 +41,6 @@ export default function RevenueEvolutionChart({ faturas }) {
   };
 
   const data = getRevenueData();
-
-  const formatCurrency = (value) => {
-    return new Intl.NumberFormat('pt-BR', {
-      style: 'currency',
-      currency: 'BRL',
-      minimumFractionDigits: 0
-    }).format(value);
-  };
 
   return (
     <Card className="shadow-md">

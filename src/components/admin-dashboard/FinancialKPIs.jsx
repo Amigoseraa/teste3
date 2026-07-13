@@ -1,4 +1,5 @@
 import React from "react";
+import { formatCurrencyCompact as formatCurrency } from "@/lib/formatters";
 import { Card, CardHeader } from "@/components/ui/card";
 import { DollarSign, TrendingUp, Users, CreditCard, AlertTriangle } from "lucide-react";
 import {
@@ -52,10 +53,6 @@ export default function FinancialKPIs({ consultorias, faturas }) {
   const taxaConversao = faturasEmitidas.length > 0
     ? ((faturasDoMes.length / faturasEmitidas.length) * 100).toFixed(1)
     : 0;
-
-  const formatCurrency = (value) => {
-    return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 0 });
-  };
 
   return (
     <TooltipProvider>

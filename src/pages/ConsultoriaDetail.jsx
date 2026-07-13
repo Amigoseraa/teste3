@@ -1,4 +1,5 @@
 import React from "react";
+import { formatCurrencyCompact } from "@/lib/formatters";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { Navigate } from "react-router-dom";
@@ -289,7 +290,7 @@ export default function ConsultoriaDetail() {
                     <CardContent>
                       <div className="flex items-baseline justify-between">
                         <p className="text-4xl font-bold text-green-600">
-                          {faturamentoMesAtual.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 0 })}
+                          {formatCurrencyCompact(faturamentoMesAtual)}
                         </p>
                         <TrendIndicator value={crescimentoFaturamento} />
                       </div>
@@ -313,7 +314,7 @@ export default function ConsultoriaDetail() {
                     </CardHeader>
                     <CardContent>
                       <p className="text-4xl font-bold" style={{ color: '#4B2672' }}>
-                        {faturamentoAnual.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 0 })}
+                        {formatCurrencyCompact(faturamentoAnual)}
                       </p>
                       <p className="text-xs text-gray-500 mt-1">Ano {new Date().getFullYear()}</p>
                     </CardContent>
@@ -335,7 +336,7 @@ export default function ConsultoriaDetail() {
                     </CardHeader>
                     <CardContent>
                       <p className="text-4xl font-bold" style={{ color: '#FFD84D' }}>
-                        {mrr.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 0 })}
+                        {formatCurrencyCompact(mrr)}
                       </p>
                       <p className="text-xs text-gray-500 mt-1">Receita recorrente</p>
                     </CardContent>
@@ -357,7 +358,7 @@ export default function ConsultoriaDetail() {
                     </CardHeader>
                     <CardContent>
                       <p className="text-4xl font-bold" style={{ color: '#A57CE0' }}>
-                        {ticketMedio.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 0 })}
+                        {formatCurrencyCompact(ticketMedio)}
                       </p>
                       <p className="text-xs text-gray-500 mt-1">Por empresa ativa</p>
                     </CardContent>

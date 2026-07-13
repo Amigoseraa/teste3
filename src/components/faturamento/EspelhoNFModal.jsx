@@ -1,4 +1,5 @@
 import React from "react";
+import { formatCurrency } from "@/lib/formatters";
 import {
   Dialog,
   DialogContent,
@@ -12,10 +13,6 @@ import { format } from "date-fns";
 
 export default function EspelhoNFModal({ open, onClose, data }) {
   if (!data) return null;
-
-  const formatCurrency = (value) => {
-    return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-  };
 
   const handlePrint = () => {
     window.print();

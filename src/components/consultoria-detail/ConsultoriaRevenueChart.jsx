@@ -1,4 +1,5 @@
 import React from "react";
+import { formatCurrencyCompact as formatCurrency } from "@/lib/formatters";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 import { DollarSign, TrendingUp, AlertCircle } from "lucide-react";
@@ -33,10 +34,6 @@ export default function ConsultoriaRevenueChart({ faturas, faturamentoMesAtual, 
   const valorAtrasado = faturas
     .filter(f => f.status === 'vencida' || f.status === 'atrasada')
     .reduce((acc, f) => acc + (f.valor_total || 0), 0);
-
-  const formatCurrency = (value) => {
-    return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 0 });
-  };
 
   return (
     <div className="space-y-6">

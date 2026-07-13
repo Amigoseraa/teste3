@@ -1,4 +1,5 @@
 import React from "react";
+import { formatCurrencyCompact } from "@/lib/formatters";
 import { base44 } from "@/api/base44Client";
 import { Card, CardHeader } from "@/components/ui/card";
 import { Building2, Briefcase, Users, Activity, DollarSign, AlertCircle } from "lucide-react";
@@ -248,11 +249,7 @@ export default function AdminKPIs({ user }) {
                     <p className="text-sm font-medium text-gray-600 mb-1">MRR Global</p>
                     <p className="text-4xl font-bold" style={{ color: '#F5B800' }}>
                       {faturasDoMes.length > 0 ? (
-                        mrrReal.toLocaleString('pt-BR', { 
-                          style: 'currency', 
-                          currency: 'BRL', 
-                          minimumFractionDigits: 0 
-                        })
+                        formatCurrencyCompact(mrrReal)
                       ) : (
                         '—'
                       )}

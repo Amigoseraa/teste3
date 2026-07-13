@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { formatCurrency } from "@/lib/formatters";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Navigate } from "react-router-dom";
@@ -198,13 +199,13 @@ export default function AdminBilling() {
                           {preview.meta?.base_calculo?.descricao || '—'}
                         </td>
                         <td className="p-3 text-right font-medium">
-                          {preview.valor_bruto.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
+                          {formatCurrency(preview.valor_bruto)}
                         </td>
                         <td className="p-3 text-center text-sm">
                           {preview.desconto_percent > 0 ? `${preview.desconto_percent}%` : '—'}
                         </td>
                         <td className="p-3 text-right font-bold text-green-600">
-                          {preview.valor_liquido.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
+                          {formatCurrency(preview.valor_liquido)}
                         </td>
                         <td className="p-3 text-center text-sm">
                           {format(new Date(preview.vencimento_em), 'dd/MM/yyyy')}

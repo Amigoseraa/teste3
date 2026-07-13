@@ -2,6 +2,8 @@
  * Helpers para o módulo de faturamento
  */
 
+export { formatCurrency } from "@/lib/formatters";
+
 export const BILLING_STATUS = {
   PREVIA: { 
     label: "Prévia Automática", 
@@ -105,14 +107,6 @@ export function addHistoricoEntry(fatura, acao, statusNovo, usuario, observacao 
       observacao
     }
   ];
-}
-
-export function formatCurrency(value) {
-  return value.toLocaleString('pt-BR', { 
-    style: 'currency', 
-    currency: 'BRL',
-    minimumFractionDigits: 2
-  });
 }
 
 export function isOverdue(fatura) {
