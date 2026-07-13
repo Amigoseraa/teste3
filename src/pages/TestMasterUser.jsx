@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
+import { Navigate } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -21,15 +22,34 @@ import {
 import { toast } from "sonner";
 
 export default function TestMasterUser() {
-  const [testEmail, setTestEmail] = useState("arthur@mednet-saocaetano.com.br");
+  const [testEmail, setTestEmail] = useState("");
   const [testResults, setTestResults] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [isActivating, setIsActivating] = useState(false); // New state for activation loading
+  const [currentUser, setCurrentUser] = useState(null);
+  const [authLoading, setAuthLoading] = useState(true);
+
+  React.useEffect(() => {
+    const loadUser = async () => {
+      try {
+        const userData = await base44.auth.me();
+        setCurrentUser(userData);
+      } catch (error) {
+        console.error("Error loading user:", error);
+      } finally {
+        setAuthLoading(false);
+      }
+    };
+    loadUser();
+  }, []);
+
+  const isAdmin = currentUser?.user_role === 'admin';
 
   // Buscar todas as consultorias
   const { data: consultorias = [] } = useQuery({
     queryKey: ['consultorias-test'],
     queryFn: () => base44.entities.Consultoria.list(),
+    enabled: isAdmin,
   });
 
   const runDiagnostics = async () => {
@@ -375,6 +395,14 @@ export default function TestMasterUser() {
 
   const showActivateButton = testResults && testResults.tests && testResults.tests.length > 0;
   const loginAlreadyActive = getLoginAtivadoStatus();
+
+  if (authLoading) {
+    return null;
+  }
+
+  if (!isAdmin) {
+    return <Navigate to="/" />;
+  }
 
   return (
     <div className="p-8 min-h-screen" style={{ backgroundColor: '#F8F6FB' }}>

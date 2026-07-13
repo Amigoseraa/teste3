@@ -1,5 +1,6 @@
 import { base44 } from "@/api/base44Client";
 import { cleanCPF } from "../utils/validators";
+import { getSecureRandomString } from "../utils/securityHelpers";
 
 /**
  * Cria ou atualiza usuário master de uma consultoria
@@ -62,7 +63,7 @@ export async function createOrUpdateMasterUser(consultoria, masterUserData, crea
         consultoria_id: consultoria.id
       });
       
-      const token = `master-${consultoria.id}-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+      const token = `master-${consultoria.id}-${Date.now()}-${getSecureRandomString(24)}`;
       const expiresAt = new Date();
       expiresAt.setDate(expiresAt.getDate() + 365); // 1 ano de validade
       

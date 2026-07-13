@@ -13,6 +13,7 @@ import ResendModal from "../components/assessments/ResendModal";
 import RemindersConfigModal from "../components/assessments/RemindersConfigModal";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import { getSecureRandomString } from "@/components/utils/securityHelpers";
 import {
   Select,
   SelectContent,
@@ -112,7 +113,7 @@ export default function Assessments() {
       const links = [];
       
       for (const employee of selectedEmployees) {
-        const token = `${employee.id}-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+        const token = `${employee.id}-${Date.now()}-${getSecureRandomString(24)}`;
         
         const assessmentData = {
           employee_id: employee.id,

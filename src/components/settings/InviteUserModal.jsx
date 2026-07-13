@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
+import { getSecureRandomString } from "@/components/utils/securityHelpers";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -55,7 +56,7 @@ export default function InviteUserModal({ currentUser, onClose }) {
   const inviteMutation = useMutation({
     mutationFn: async (data) => {
       // Gerar token único
-      const token = Math.random().toString(36).substring(2) + Date.now().toString(36);
+      const token = getSecureRandomString(32);
       
       // Criar convite
       await base44.entities.InviteToken.create({
