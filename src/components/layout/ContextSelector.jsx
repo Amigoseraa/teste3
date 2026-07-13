@@ -20,6 +20,7 @@ import {
 } from "@/components/ui/dialog";
 import { Building2, Briefcase, Eye, X, RefreshCw, AlertCircle, User } from "lucide-react";
 import { toast } from "sonner";
+import { trackError } from "@/components/utils/observability";
 
 export default function ContextSelector({ user, onContextChange }) {
   const [showDialog, setShowDialog] = useState(false);
@@ -32,50 +33,39 @@ export default function ContextSelector({ user, onContextChange }) {
 
   const { data: consultorias = [], isError: consultoriasError } = useQuery({
     queryKey: ['consultorias-selector'],
-    queryFn: async () => {
-      try {
-        return await base44.entities.Consultoria.filter({ status: 'ativo' });
-      } catch (error) {
-        console.error('Error loading consultorias:', error);
-        return [];
-      }
-    },
+    queryFn: () => base44.entities.Consultoria.filter({ status: 'ativo' }),
     enabled: user?.role === 'admin',
     initialData: [],
     retry: 1,
   });
 
-  const { data: companies = [] } = useQuery({
+  const { data: companies = [], isError: companiesError } = useQuery({
     queryKey: ['companies-selector', selectedConsultoriaId],
-    queryFn: async () => {
-      if (!selectedConsultoriaId) return [];
-      try {
-        return await base44.entities.Company.filter({ consultoria_id: selectedConsultoriaId });
-      } catch (error) {
-        console.error('Error loading companies:', error);
-        return [];
-      }
-    },
+    queryFn: () => base44.entities.Company.filter({ consultoria_id: selectedConsultoriaId }),
     enabled: user?.role === 'admin' && (selectedType === 'empresa' || selectedType === 'colaborador') && !!selectedConsultoriaId,
     initialData: [],
     retry: 1,
   });
 
-  const { data: employees = [] } = useQuery({
+  const { data: employees = [], isError: employeesError } = useQuery({
     queryKey: ['employees-selector', selectedCompanyId],
-    queryFn: async () => {
-      if (!selectedCompanyId) return [];
-      try {
-        return await base44.entities.Employee.filter({ company_id: selectedCompanyId, status: 'active' });
-      } catch (error) {
-        console.error('Error loading employees:', error);
-        return [];
-      }
-    },
+    queryFn: () => base44.entities.Employee.filter({ company_id: selectedCompanyId, status: 'active' }),
     enabled: user?.role === 'admin' && selectedType === 'colaborador' && !!selectedCompanyId,
     initialData: [],
     retry: 1,
   });
+
+  useEffect(() => {
+    if (companiesError) {
+      toast.error('Erro ao carregar empresas. Verifique sua conexão.');
+    }
+  }, [companiesError]);
+
+  useEffect(() => {
+    if (employeesError) {
+      toast.error('Erro ao carregar colaboradores. Verifique sua conexão.');
+    }
+  }, [employeesError]);
 
   useEffect(() => {
     const impersonationData = localStorage.getItem('admin_impersonation');
@@ -84,7 +74,7 @@ export default function ContextSelector({ user, onContextChange }) {
         const parsed = JSON.parse(impersonationData);
         setCurrentContext(parsed);
       } catch (error) {
-        console.error('Error parsing impersonation data:', error);
+        trackError(error, { scope: 'ContextSelector.parseImpersonation' });
         localStorage.removeItem('admin_impersonation');
       }
     }
@@ -229,7 +219,7 @@ export default function ContextSelector({ user, onContextChange }) {
         window.location.href = '/ColaboradorAvaliacoes';
       }
     } catch (error) {
-      console.error('Error applying context:', error);
+      trackError(error, { scope: 'ContextSelector.applyContext' });
       toast.error('Erro ao aplicar contexto. Tente novamente.');
     } finally {
       setIsLoading(false);
@@ -255,7 +245,7 @@ export default function ContextSelector({ user, onContextChange }) {
       
       window.location.href = '/AdminDashboard';
     } catch (error) {
-      console.error('Error clearing context:', error);
+      trackError(error, { scope: 'ContextSelector.clearContext' });
       toast.error('Erro ao limpar contexto. Recarregando...');
       window.location.href = '/AdminDashboard';
     } finally {

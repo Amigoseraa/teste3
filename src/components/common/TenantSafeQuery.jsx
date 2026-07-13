@@ -2,11 +2,12 @@ import React from "react";
 import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
 import { getTenantContext, filterByTenant } from "../utils/tenancyGuards";
-import { queryWithLogging } from "../utils/observability";
+import { queryWithLogging, trackError } from "../utils/observability";
 
 export const useTenantSafeQuery = (entityName, options = {}) => {
   const [user, setUser] = React.useState(null);
   const [tenantContext, setTenantContext] = React.useState(null);
+  const [contextError, setContextError] = React.useState(null);
 
   React.useEffect(() => {
     const loadContext = async () => {
@@ -16,15 +17,17 @@ export const useTenantSafeQuery = (entityName, options = {}) => {
         const context = await getTenantContext(userData);
         setTenantContext(context);
       } catch (error) {
-        console.error('Error loading tenant context:', error);
+        trackError(error, { scope: 'useTenantSafeQuery.loadContext', entity: entityName });
+        setContextError(error);
       }
     };
     loadContext();
-  }, []);
+  }, [entityName]);
 
   return useQuery({
     queryKey: [entityName, tenantContext?.consultoriaId, tenantContext?.empresaId, options.filters],
     queryFn: async () => {
+      if (contextError) throw contextError;
       if (!tenantContext) return [];
 
       const operation = async () => {
@@ -41,7 +44,7 @@ export const useTenantSafeQuery = (entityName, options = {}) => {
 
       return queryWithLogging(entityName, operation, {}, tenantContext);
     },
-    enabled: !!tenantContext && (options.enabled !== false),
+    enabled: (!!tenantContext || !!contextError) && (options.enabled !== false),
     ...options
   });
 };
