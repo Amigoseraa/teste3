@@ -1,4 +1,5 @@
 import React from "react";
+import { formatCurrency } from "@/lib/formatters";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { AlertCircle, AlertTriangle, Bell, TrendingUp } from "lucide-react";
@@ -43,7 +44,7 @@ export default function ConsultoriaAlertsPanel({ consultoriaData, faturas, curre
           bgColor: 'bg-yellow-50',
           borderColor: 'border-yellow-200',
           title: 'Fatura pendente',
-          message: `${consultoria.nome_fantasia} possui ${consultoriaFaturas.length} fatura(s) pendente(s) (${totalPendente.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })})`,
+          message: `${consultoria.nome_fantasia} possui ${consultoriaFaturas.length} fatura(s) pendente(s) (${formatCurrency(totalPendente)})`,
           action: () => toast.info('Enviando lembrete...')
         });
       }

@@ -752,13 +752,13 @@ export default function FaturamentoAdmin() {
                               )}
                             </TableCell>
                             <TableCell className="text-right font-medium">
-                              {(fatura.valor_bruto || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
+                              {formatCurrency(fatura.valor_bruto)}
                             </TableCell>
                             <TableCell className="text-center">
                               {fatura.desconto_percent > 0 ? `${fatura.desconto_percent}%` : '—'}
                             </TableCell>
                             <TableCell className="text-right font-bold" style={{ color: '#00B37E' }}>
-                              {(fatura.valor_liquido || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
+                              {formatCurrency(fatura.valor_liquido)}
                             </TableCell>
                             <TableCell className="text-center text-sm">
                               {format(new Date(fatura.vencimento_em), 'dd/MM/yyyy')}

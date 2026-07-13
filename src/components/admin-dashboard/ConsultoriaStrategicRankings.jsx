@@ -1,4 +1,5 @@
 import React from "react";
+import { formatCurrencyCompact as formatCurrency } from "@/lib/formatters";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from "recharts";
 import { Trophy, TrendingUp, Users, DollarSign } from "lucide-react";
@@ -52,10 +53,6 @@ export default function ConsultoriaStrategicRankings({ consultoriaData, faturas,
     }))
     .sort((a, b) => b.ticketMedio - a.ticketMedio)
     .slice(0, 10);
-
-  const formatCurrency = (value) => {
-    return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 0 });
-  };
 
   const getRevenueColor = (value, max) => {
     const percentage = (value / max) * 100;

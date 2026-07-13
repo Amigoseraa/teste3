@@ -1,4 +1,5 @@
 import React from "react";
+import { formatCurrency } from "@/lib/formatters";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { Navigate } from "react-router-dom";
@@ -126,7 +127,7 @@ export default function FaturamentoConsultoria() {
           </CardHeader>
           <CardContent>
             <p className="text-4xl font-bold text-green-600">
-              {totalFaturado.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
+              {formatCurrency(totalFaturado)}
             </p>
             <p className="text-xs text-gray-500 mt-1">
               {faturas.filter(f => f.status === 'PAGA').length} faturas pagas
@@ -143,7 +144,7 @@ export default function FaturamentoConsultoria() {
           </CardHeader>
           <CardContent>
             <p className="text-4xl font-bold text-yellow-600">
-              {totalPendente.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
+              {formatCurrency(totalPendente)}
             </p>
             <p className="text-xs text-gray-500 mt-1">
               {faturas.filter(f => f.status === 'PENDENTE' || f.status === 'ENVIADA').length} faturas
@@ -160,7 +161,7 @@ export default function FaturamentoConsultoria() {
           </CardHeader>
           <CardContent>
             <p className="text-4xl font-bold text-red-600">
-              {totalVencido.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
+              {formatCurrency(totalVencido)}
             </p>
             <p className="text-xs text-gray-500 mt-1">
               {faturas.filter(f => f.status === 'VENCIDA').length} faturas vencidas
@@ -196,7 +197,7 @@ export default function FaturamentoConsultoria() {
                         {format(new Date(fatura.competencia + '-01'), 'MMMM/yyyy')}
                       </TableCell>
                       <TableCell className="font-semibold">
-                        {(fatura.valor_liquido || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
+                        {formatCurrency(fatura.valor_liquido)}
                       </TableCell>
                       <TableCell>
                         {fatura.vencimento_em ? format(new Date(fatura.vencimento_em), 'dd/MM/yyyy') : '—'}

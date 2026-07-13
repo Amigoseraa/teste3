@@ -1,4 +1,5 @@
 import React from "react";
+import { formatCurrencyCompact as formatCurrency } from "@/lib/formatters";
 import { Card, CardHeader, CardContent } from "@/components/ui/card";
 import { DollarSign, FileText, CheckCircle, Send, AlertCircle, Settings } from "lucide-react";
 import {
@@ -25,10 +26,6 @@ export default function BillingKPIs({ faturas = [], divergencias = [], autoConfi
 
   const faturasVencidas = faturas.filter(f => f.status === 'VENCIDA');
   const inadimplencia = faturasVencidas.reduce((acc, f) => acc + (f.valor_liquido || 0), 0);
-
-  const formatCurrency = (value) => {
-    return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 0 });
-  };
 
   const automacaoAtiva = autoConfig?.auto_aprovar || autoConfig?.auto_enviar;
 

@@ -1,5 +1,6 @@
 
 import React, { useState } from "react";
+import { formatCurrencyCompact } from "@/lib/formatters";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { Navigate } from "react-router-dom";
@@ -220,7 +221,7 @@ export default function ConsultoriaDashboard() {
           </CardHeader>
           <CardContent>
             <p className="text-4xl font-bold" style={{ color: '#FFD84D' }}>
-              {faturamentoMes.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 0 })}
+              {formatCurrencyCompact(faturamentoMes)}
             </p>
             <p className="text-xs text-gray-500 mt-1">
               Mês atual

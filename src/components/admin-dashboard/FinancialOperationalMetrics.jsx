@@ -1,4 +1,5 @@
 import React from "react";
+import { formatCurrency } from "@/lib/formatters";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { format } from "date-fns";
 import { TrendingUp, DollarSign, FileText, CheckCircle, AlertTriangle } from "lucide-react";
@@ -39,14 +40,14 @@ export default function FinancialOperationalMetrics({ consultorias, companies, e
   const metrics = [
     {
       title: "Ticket Médio por Consultoria",
-      value: ticketMedioPorConsultoria.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }),
+      value: formatCurrency(ticketMedioPorConsultoria),
       icon: TrendingUp,
       color: "text-purple-600",
       bgColor: "bg-purple-50"
     },
     {
       title: "Ticket Médio por Empresa",
-      value: ticketMedioPorEmpresa.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }),
+      value: formatCurrency(ticketMedioPorEmpresa),
       icon: DollarSign,
       color: "text-blue-600",
       bgColor: "bg-blue-50"

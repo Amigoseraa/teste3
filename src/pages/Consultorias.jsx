@@ -1,5 +1,6 @@
 
 import React, { useState } from "react";
+import { formatCurrencyCompact } from "@/lib/formatters";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Navigate } from "react-router-dom";
@@ -1312,7 +1313,7 @@ export default function Consultorias() {
                   <CardContent>
                     <div className="flex items-baseline justify-between">
                       <p className="text-4xl font-bold text-green-600">
-                        {faturamentoMesAtual.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 0 })}
+                        {formatCurrencyCompact(faturamentoMesAtual)}
                       </p>
                       <TrendIndicator value={crescimentoFaturamento} />
                     </div>
@@ -1338,7 +1339,7 @@ export default function Consultorias() {
                   </CardHeader>
                   <CardContent>
                     <p className="text-4xl font-bold" style={{ color: '#4B2672' }}>
-                      {faturamentoAnual.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 0 })}
+                      {formatCurrencyCompact(faturamentoAnual)}
                     </p>
                     <p className="text-xs text-gray-500 mt-1">
                       Ano {new Date().getFullYear()}
@@ -1362,7 +1363,7 @@ export default function Consultorias() {
                   </CardHeader>
                   <CardContent>
                     <p className="text-4xl font-bold" style={{ color: '#A57CE0' }}>
-                      {ticketMedio.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 0 })}
+                      {formatCurrencyCompact(ticketMedio)}
                     </p>
                     <p className="text-xs text-gray-500 mt-1">
                       Receita média mensal
@@ -1386,7 +1387,7 @@ export default function Consultorias() {
                   </CardHeader>
                   <CardContent>
                     <p className="text-4xl font-bold" style={{ color: '#FFD84D' }}>
-                      {mrr.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 0 })}
+                      {formatCurrencyCompact(mrr)}
                     </p>
                     <p className="text-xs text-gray-500 mt-1">
                       Faturamento garantido
@@ -1616,7 +1617,7 @@ export default function Consultorias() {
                         </span>
                       </TableCell>
                       <TableCell className="text-center font-semibold text-green-600">
-                        {consultoria.faturamento.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 0 })}
+                        {formatCurrencyCompact(consultoria.faturamento)}
                       </TableCell>
                       <TableCell className="text-center text-sm">
                         {getStatusFinanceiroBadge(consultoria.statusFinanceiro)}

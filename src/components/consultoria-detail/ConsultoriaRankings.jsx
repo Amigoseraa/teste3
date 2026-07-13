@@ -1,4 +1,5 @@
 import React from "react";
+import { formatCurrencyCompact as formatCurrency } from "@/lib/formatters";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Trophy, TrendingUp, Users } from "lucide-react";
 import {
@@ -52,10 +53,6 @@ export default function ConsultoriaRankings({ companies, employees, assessments,
     })
     .sort((a, b) => b.newEmployees - a.newEmployees)
     .slice(0, 5);
-
-  const formatCurrency = (value) => {
-    return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 0 });
-  };
 
   return (
     <div className="space-y-6">

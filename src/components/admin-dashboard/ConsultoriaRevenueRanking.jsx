@@ -1,4 +1,5 @@
 import React from "react";
+import { formatCurrency } from "@/lib/formatters";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from "recharts";
 import { Trophy } from "lucide-react";
@@ -71,7 +72,7 @@ export default function ConsultoriaRevenueRanking({ consultorias, faturas }) {
                           <p className="flex items-center justify-between gap-4">
                             <span className="text-gray-600">Receita:</span>
                             <span className="font-semibold text-green-600">
-                              {data.revenue.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
+                              {formatCurrency(data.revenue)}
                             </span>
                           </p>
                           <p className="flex items-center justify-between gap-4">

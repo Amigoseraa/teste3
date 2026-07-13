@@ -1,4 +1,5 @@
 import React from "react";
+import { formatCurrencyCompact as formatCurrency } from "@/lib/formatters";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend } from "recharts";
 import { AlertCircle } from "lucide-react";
@@ -68,10 +69,6 @@ export default function RevenueDistributionChart({ consultorias, faturas }) {
     '#4B2672', '#6B36B4', '#A57CE0', '#FFD84D', '#00B37E',
     '#4D7CFF', '#F59E0B', '#EC4899', '#8B5CF6', '#10B981', '#94A3B8'
   ];
-
-  const formatCurrency = (value) => {
-    return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 0 });
-  };
 
   return (
     <div className="space-y-6">

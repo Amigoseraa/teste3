@@ -1,4 +1,5 @@
 import React from "react";
+import { formatCurrency } from "@/lib/formatters";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { AlertCircle, AlertTriangle, Bell, TrendingUp } from "lucide-react";
@@ -77,7 +78,7 @@ export default function ConsultoriaAlerts({ companies, assessments, faturas, con
         bgColor: 'bg-red-50',
         borderColor: 'border-red-200',
         title: 'Faturas atrasadas',
-        message: `${overdueInvoices.length} fatura(s) vencida(s) totalizando ${totalOverdue.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}`,
+        message: `${overdueInvoices.length} fatura(s) vencida(s) totalizando ${formatCurrency(totalOverdue)}`,
         action: () => toast.info('Gerando cobrança...')
       });
     }
