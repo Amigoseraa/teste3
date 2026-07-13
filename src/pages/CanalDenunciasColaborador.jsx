@@ -39,6 +39,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { toast } from "sonner";
+import { getSecureRandomString } from "@/components/utils/securityHelpers";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 
@@ -104,7 +105,7 @@ export default function CanalDenunciasColaborador() {
       if (!descricao.trim()) throw new Error("Descreva a situação");
       if (!company) throw new Error("Empresa não encontrada");
 
-      const protocolo = `DEN-${Date.now()}-${Math.random().toString(36).substr(2, 9).toUpperCase()}`;
+      const protocolo = `DEN-${Date.now()}-${getSecureRandomString(9, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789')}`;
       
       const denunciaData = {
         empresa_id: company.id,

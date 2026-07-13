@@ -60,14 +60,36 @@ export const validatePasswordStrength = (password) => {
   };
 };
 
-export const generateSecureToken = () => {
-  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-  let token = '';
-  for (let i = 0; i < 32; i++) {
-    token += chars.charAt(Math.floor(Math.random() * chars.length));
+const getCrypto = () => {
+  const cryptoObj = globalThis.crypto;
+  if (!cryptoObj || typeof cryptoObj.getRandomValues !== 'function') {
+    throw new Error('Secure random generator (crypto.getRandomValues) is not available');
   }
-  return token;
+  return cryptoObj;
 };
+
+/**
+ * Gera uma string aleatória criptograficamente segura, sem viés de módulo,
+ * usando o alfabeto informado.
+ */
+export const getSecureRandomString = (
+  length = 32,
+  alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
+) => {
+  const cryptoObj = getCrypto();
+  const max = Math.floor(0xffffffff / alphabet.length) * alphabet.length;
+  let result = '';
+  const buffer = new Uint32Array(1);
+  while (result.length < length) {
+    cryptoObj.getRandomValues(buffer);
+    if (buffer[0] < max) {
+      result += alphabet.charAt(buffer[0] % alphabet.length);
+    }
+  }
+  return result;
+};
+
+export const generateSecureToken = () => getSecureRandomString(32);
 
 export const sanitizeInput = (input) => {
   if (typeof input !== 'string') return input;
